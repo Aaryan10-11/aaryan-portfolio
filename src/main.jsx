@@ -149,7 +149,7 @@ function App() {
             <aside className="hero-facts">
               <div className="fact-head"><span className="mini-label">PLAYER PROFILE</span><span className="status"><span className="pulse" /> AVAILABLE</span></div>
               <div className="hero-photo"><img src="/profile.jpg" alt="Aaryan Nagrale" /><span className="hero-photo-tag">PUNE, IN</span></div>
-              <div className="fact"><BriefcaseBusiness /><div><small>Most recent role</small><strong>AI & Cybersecurity Intern</strong><span>Government of India (PMO) · Feb–Aug 2026</span></div></div>
+              <div className="fact"><BriefcaseBusiness /><div><small>Most recent role</small><strong>Software Developer Intern (AI)</strong><span>Government of India (PMO) · Feb–Aug 2026</span></div></div>
               <div className="fact"><Trophy /><div><small>National achievement</small><strong>2nd Rank · SIH 2025</strong><span>Smart India Hackathon national final</span></div></div>
               <div className="fact"><Code2 /><div><small>Problem solving</small><strong>100+ LeetCode problems</strong><span>Data structures & algorithms</span></div></div>
               <div className="fact"><GraduationCap /><div><small>Education</small><strong> B.E. Information Technology</strong><span>CGPA 8.42 · Zeal College, Pune</span></div></div>
@@ -189,7 +189,7 @@ function App() {
           <div className="experience panel">
             <div className="timeline-rail"><span /></div>
             <div className="experience-main">
-              <div className="experience-top"><div className="role-icon"><ShieldCheck /></div><div><span className="mini-label">GOVERNMENT INTERNSHIP</span><h3>AI & Cybersecurity Intern</h3><p>Government of India · PMO</p></div><span className="date-pill">FEB 2026 — AUG 2026</span></div>
+              <div className="experience-top"><div className="role-icon"><ShieldCheck /></div><div><span className="mini-label">GOVERNMENT INTERNSHIP</span><h3>Software Developer Intern (AI)</h3><p>Government of India · PMO</p></div><span className="date-pill">FEB 2026 — AUG 2026</span></div>
               <div className="experience-body">
                 <ul>
                   <li>Developed AI-powered cybersecurity workflows integrating LLMs for natural-language task understanding and automated penetration-testing operations.</li>
