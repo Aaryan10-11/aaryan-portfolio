@@ -1,7 +1,7 @@
 import React from "react";
 import {
   siPython, siFastapi, siCelery, siRedis, siMysql, siLangchain, siLanggraph,
-  siHuggingface, siOllama, siGit, siGithub, siDocker, siLeetcode
+  siHuggingface, siOllama, siGit, siGithub, siDocker, siLeetcode, siPostgresql, siNextdotjs
 } from "simple-icons";
 import {
   Bot, BrainCircuit, FileSearch, Network, MessageSquareCode, Cpu, Webhook, Zap,
@@ -13,7 +13,7 @@ const BRAND = {
   "Python": siPython, "FastAPI": siFastapi, "Celery": siCelery, "Redis": siRedis,
   "MySQL": siMysql, "LangChain": siLangchain, "LangGraph": siLanggraph,
   "Hugging Face": siHuggingface, "Ollama": siOllama, "Git": siGit,
-  "GitHub": siGithub, "Docker": siDocker
+  "GitHub": siGithub, "Docker": siDocker, "PostgreSQL": siPostgresql, "Next.js": siNextdotjs
 };
 
 const LINE = {

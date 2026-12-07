@@ -2,10 +2,13 @@ import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight, Download, Github, Linkedin, Mail, MapPin, Phone,
-  Menu, X, Code2, Copy, Check, Trophy, Award, Play
+  Menu, X, Code2, Copy, Check, Trophy, Award
 } from "lucide-react";
 import { useSmoothScroll, useCardSpotlight, ScrollProgress, Grain, Cursor, PixelBots, Words } from "./effects";
 import { SkillIcon, LeetCodeIcon } from "./skillIcons";
+import { projects, projectBySlug } from "./projects";
+import { Link, useRoute, useRouteScroll } from "./router";
+import ProjectPage from "./ProjectPage";
 import "./style.css";
 
 const EMAIL = "nagraleaaryan85@gmail.com";
@@ -18,35 +21,6 @@ const SOCIAL = {
 };
 
 const NAV = ["Home", "About", "Skills", "Experience", "Projects", "Awards", "Contact"];
-
-const projects = [
-  {
-    title: "Autonomous Cybersecurity Agent",
-    text: "Turns a plain-English security request into a plan, waits for a person to approve each step, then runs the tools. Built with LangChain, RAG, several LLMs and contextual memory.",
-    stack: ["LangChain", "RAG", "FastAPI", "Celery", "Redis"],
-    video: "https://drive.google.com/file/d/1r_rZ4NfFRohncgpyOi1PRODY2cDuIL4H/preview",
-    link: "https://drive.google.com/file/d/1r_rZ4NfFRohncgpyOi1PRODY2cDuIL4H/view",
-    linkLabel: "Watch the demo"
-  },
-  {
-    title: "CodePilot AI",
-    text: "Multi-agent coding assistant. Context, Solver and Reviewer agents work over code indexed with Tree-sitter and Qdrant, with a VS Code extension for debugging and DSA practice.",
-    stack: ["Tree-sitter", "Qdrant", "FastAPI", "RAG", "VS Code"],
-    link: "https://github.com/Aaryan10-11/Codepilot-AI"
-  },
-  {
-    title: "AI Resume Auto-Tailor",
-    text: "Streamlit app that compares a .docx résumé with a job description using Mistral AI, flags missing ATS keywords, rewrites it and returns a .docx with the formatting intact.",
-    stack: ["Streamlit", "Mistral AI", "python-docx"],
-    link: "https://github.com/Aaryan10-11/Resume-Tailoring-Agent"
-  },
-  {
-    title: "The Bookable Payable",
-    text: "Fully local pipeline that reads supplier PDFs with Tesseract OCR, extracts every payable, matches values to master data and checks totals against the ERP before writing JSON.",
-    stack: ["Python", "Tesseract OCR", "PDF parsing", "Validation"],
-    link: "https://github.com/Aaryan10-11/Bookable-Payable"
-  }
-];
 
 const skillGroups = [
   { title: "AI", wide: true, items: ["Agentic AI", "LLMs", "RAG", "LangChain", "LangGraph", "Multi-agent systems", "Prompt engineering", "Hugging Face", "Ollama", "Local LLMs"] },
@@ -88,9 +62,10 @@ const education = [
 
 const pad = n => String(n).padStart(2, "0");
 
-function useActiveSection() {
+function useActiveSection(path) {
   const [active, setActive] = useState("home");
   useEffect(() => {
+    if (path !== "/") { setActive("projects"); return; }
     const els = NAV.map(n => document.getElementById(n.toLowerCase())).filter(Boolean);
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
@@ -102,12 +77,12 @@ function useActiveSection() {
     };
     addEventListener("scroll", onScroll, { passive: true });
     return () => { io.disconnect(); removeEventListener("scroll", onScroll); };
-  }, []);
+  }, [path]);
   return active;
 }
 
 /* Fade sections up once as they enter. Content stays visible without JS. */
-function useReveal() {
+function useReveal(key) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const els = document.querySelectorAll(".reveal");
@@ -123,16 +98,26 @@ function useReveal() {
     }, { rootMargin: "0px 0px -8% 0px" });
     els.forEach(el => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [key]);
 }
 
 function Label({ n, children }) {
   return <p className="label"><span>{pad(n)} /</span> {children}<i /></p>;
 }
 
+const toTop = e => {
+  e.preventDefault();
+  if (window.__lenis) window.__lenis.scrollTo(0); else window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 function App() {
-  const active = useActiveSection();
-  useReveal();
+  const route = useRoute();
+  useRouteScroll(route);
+  const slug = route.path.match(/^\/projects\/([^/]+)\/?$/)?.[1];
+  const project = slug ? projectBySlug(slug) : null;
+  const home = !project;
+  const active = useActiveSection(home ? "/" : route.path);
+  useReveal(route.key);
   useSmoothScroll();
   useCardSpotlight();
   const [open, setOpen] = useState(false);
@@ -156,14 +141,18 @@ function App() {
 
       <header className="nav-wrap">
         <nav className={open ? "nav open" : "nav"} aria-label="Main">
-          <a className="mono-logo" href="#home" aria-label="Aaryan Nagrale, back to top">AN</a>
+          {home
+            ? <a className="mono-logo" href="#home" aria-label="Aaryan Nagrale, back to top">AN</a>
+            : <Link className="mono-logo" to="/" aria-label="Aaryan Nagrale, home page">AN</Link>}
           <span className="nav-sep" />
           <ul className="nav-links">
             {NAV.map(n => {
               const id = n.toLowerCase();
               return (
                 <li key={n}>
-                  <a href={`#${id}`} className={active === id ? "active" : ""} onClick={() => setOpen(false)}>{n}</a>
+                  {home
+                    ? <a href={`#${id}`} className={active === id ? "active" : ""} onClick={() => setOpen(false)}>{n}</a>
+                    : <Link to={`/#${id}`} className={active === id ? "active" : ""} onClick={() => setOpen(false)}>{n}</Link>}
                 </li>
               );
             })}
@@ -176,6 +165,7 @@ function App() {
         </nav>
       </header>
 
+      {project ? <ProjectPage project={project} /> : (
       <main>
         <section className="hero" id="home">
           <p className="hero-status"><b /> Open to AI and backend roles · Pune or remote</p>
@@ -298,13 +288,12 @@ function App() {
                   <div className="project-main">
                     <span className="project-num">{pad(i + 1)}</span>
                     <div className="project-copy">
-                      <h3><a href={p.link} target="_blank" rel="noreferrer" className="stretch">{p.title}</a></h3>
+                      <h3><Link to={`/projects/${p.slug}`} className="stretch">{p.title}</Link></h3>
                       <p>{p.text}</p>
                       <ul className="chips chips-sm">{p.stack.map(s => <li key={s}>{s}</li>)}</ul>
+                      <span className="project-more">View case study <ArrowUpRight size={14} /></span>
                     </div>
-                    <span className="project-arrow" aria-hidden="true">
-                      {p.video ? <Play size={16} /> : <ArrowUpRight size={18} />}
-                    </span>
+                    <span className="project-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
                   </div>
                   {p.video && (
                     <div className="demo">
@@ -391,11 +380,12 @@ function App() {
           </div>
         </section>
       </main>
+      )}
 
       <footer className="footer">
         <div className="wrap footer-inner">
           <span>© 2026 Aaryan Nagrale</span>
-          <a href="#home">Back to top ↑</a>
+          <a href="#home" onClick={toTop}>Back to top ↑</a>
         </div>
       </footer>
     </>

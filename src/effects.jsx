@@ -12,7 +12,7 @@ export function useSmoothScroll() {
     const lenis = new Lenis({
       lerp: 0.085,
       wheelMultiplier: 0.95,
-      anchors: { offset: -90 }
+      anchors: true   // lands sections below the nav via scroll-padding-top
     });
     let id;
     const raf = t => { lenis.raf(t); id = requestAnimationFrame(raf); };
