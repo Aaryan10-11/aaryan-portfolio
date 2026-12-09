@@ -9,6 +9,7 @@ import { SkillIcon, LeetCodeIcon } from "./skillIcons";
 import { projects, projectBySlug } from "./projects";
 import { Link, useRoute, useRouteScroll } from "./router";
 import ProjectPage from "./ProjectPage";
+import GitHubActivity from "./GitHubActivity";
 import "./style.css";
 
 const EMAIL = "nagraleaaryan85@gmail.com";
@@ -283,7 +284,7 @@ function App() {
             <Words text="Selected work" />
             <div className="projects stagger">
               {projects.map((p, i) => (
-                <article className={`card project${p.video ? " project-feature" : ""}`} key={p.title}>
+                <article className="card project" key={p.title}>
                   <span className="project-ghost" aria-hidden="true">{pad(i + 1)}</span>
                   <div className="project-main">
                     <span className="project-num">{pad(i + 1)}</span>
@@ -291,24 +292,16 @@ function App() {
                       <h3><Link to={`/projects/${p.slug}`} className="stretch">{p.title}</Link></h3>
                       <p>{p.text}</p>
                       <ul className="chips chips-sm">{p.stack.map(s => <li key={s}>{s}</li>)}</ul>
-                      <span className="project-more">View case study <ArrowUpRight size={14} /></span>
+                      <span className="project-more">
+                        {p.video ? "Case study and demo video" : "View case study"} <ArrowUpRight size={14} />
+                      </span>
                     </div>
                     <span className="project-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
                   </div>
-                  {p.video && (
-                    <div className="demo">
-                      <iframe
-                        src={p.video}
-                        title="Demo video of the Autonomous Cybersecurity Agent"
-                        loading="lazy"
-                        allow="autoplay; fullscreen"
-                        allowFullScreen
-                      />
-                    </div>
-                  )}
                 </article>
               ))}
             </div>
+            <GitHubActivity user="Aaryan10-11" profile={SOCIAL.github} />
           </div>
         </section>
 

@@ -72,9 +72,10 @@ export const projects = [
     tagline: "A coding assistant where three agents retrieve, answer and review, so every answer is grounded in your code and checked before you see it.",
     kind: "Multi-agent · Developer tool",
     links: [
+      { label: "Watch the demo", href: "https://drive.google.com/file/d/1gIrC4m9kedC9KzSGB0UxhXR6anSP5vz9/view", icon: "play" },
       { label: "View on GitHub", href: "https://github.com/Aaryan10-11/Codepilot-AI", icon: "github" }
     ],
-    image: { src: "https://raw.githubusercontent.com/Aaryan10-11/Codepilot-AI/main/docs/frontend-screenshot.png", alt: "CodePilot AI web app showing the chat, agent pipeline trace and code answer" },
+    video: "https://drive.google.com/file/d/1gIrC4m9kedC9KzSGB0UxhXR6anSP5vz9/preview",
     stats: [
       { value: "3", label: "agents per question" },
       { value: "5", label: "LLM providers, local or cloud" },
